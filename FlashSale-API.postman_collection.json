@@ -1,0 +1,185 @@
+{
+	"info": {
+		"_postman_id": "flashsale-api-collection",
+		"name": "FlashSale API Collection",
+		"description": "Essential API endpoints for Flash-Sale Ticketing Service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Event",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Flash Sale Event\",\n    \"totalSeats\": 100,\n    \"startTime\": \"2024-12-20T10:00:00\",\n    \"endTime\": \"2024-12-20T18:00:00\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/events",
+					"host": ["{{baseUrl}}"],
+					"path": ["events"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/actuator/health",
+					"host": ["{{baseUrl}}"],
+					"path": ["actuator", "health"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Metrics",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/actuator/metrics",
+					"host": ["{{baseUrl}}"],
+					"path": ["actuator", "metrics"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Event Details",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/events/1",
+					"host": ["{{baseUrl}}"],
+					"path": ["events", "1"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Non-Existent Event",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/events/999",
+					"host": ["{{baseUrl}}"],
+					"path": ["events", "999"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Order",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"eventId\": 1,\n    \"quantity\": 2,\n    \"idempotencyKey\": \"order-{{$randomUUID}}\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/orders",
+					"host": ["{{baseUrl}}"],
+					"path": ["orders"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Confirm Order",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/orders/1/confirm",
+					"host": ["{{baseUrl}}"],
+					"path": ["orders", "1", "confirm"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Cancel Order",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/orders/1/cancel",
+					"host": ["{{baseUrl}}"],
+					"path": ["orders", "1", "cancel"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Confirm Non-Existent Order",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/orders/999999/confirm",
+					"host": ["{{baseUrl}}"],
+					"path": ["orders", "999999", "confirm"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Cancel Non-Existent Order",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/orders/999999/cancel",
+					"host": ["{{baseUrl}}"],
+					"path": ["orders", "999999", "cancel"]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}

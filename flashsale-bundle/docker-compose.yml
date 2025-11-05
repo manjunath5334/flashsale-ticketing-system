@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: flashsale
+      POSTGRES_USER: flashsale_user
+      POSTGRES_PASSWORD: FlashSale123!
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/flashsale
+      SPRING_DATASOURCE_USERNAME: flashsale_user
+      SPRING_DATASOURCE_PASSWORD: FlashSale123!
+
+volumes:
+  postgres_data:
